@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gioco dell'Impiccato</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./vendor/tailwind.css">
+    <link rel="stylesheet" href="./fonts/inter.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -664,9 +662,41 @@
         });
 
         window.onload = function() {
+            const addr = ['info.michele.rosati', 'gmail.com'].join('@');
+            const emailEl = document.getElementById('privacyEmailLink');
+            if (emailEl) {
+                emailEl.href = 'mailto:' + addr;
+                emailEl.textContent = addr;
+            }
+            const privacyModal = document.getElementById('privacyModal');
+            const openPrivacy = () => privacyModal.classList.remove('hidden');
+            const closePrivacy = () => privacyModal.classList.add('hidden');
+            document.getElementById('openPrivacyBtn').addEventListener('click', openPrivacy);
+            document.getElementById('closePrivacyBtn').addEventListener('click', closePrivacy);
+            document.getElementById('closePrivacyIconBtn').addEventListener('click', closePrivacy);
+            privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacy(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) closePrivacy(); });
             initGame();
         };
 
     </script>
+    <div class="fixed bottom-2 left-0 right-0 text-center pointer-events-none z-30">
+        <button type="button" id="openPrivacyBtn" class="pointer-events-auto text-xs text-gray-500 underline hover:text-gray-800 bg-white/80 px-2.5 py-1 rounded-full shadow-sm">Privacy &amp; Note Legali</button>
+    </div>
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+        <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b pb-2 mb-3">
+                <h2 id="privacyModalTitle" class="text-base font-bold">Privacy &amp; Note Legali</h2>
+                <button type="button" id="closePrivacyIconBtn" class="text-gray-400 hover:text-gray-700 text-xl px-1" aria-label="Chiudi">✕</button>
+            </div>
+            <div class="text-xs text-gray-600 space-y-2.5 overflow-y-auto pr-1 leading-relaxed">
+                <p><strong>1. Titolare del Trattamento (Art. 13 GDPR):</strong> <em>Il Gioco dell'Impiccato</em> è un gioco web <strong>100% gratuito, senza pubblicità e senza fini di lucro</strong>, realizzato da <strong>Michele Rosati</strong>. Contatto: <a id="privacyEmailLink" href="#" class="text-blue-600 underline font-medium">caricamento...</a>.</p>
+                <p><strong>2. Nessuna Raccolta di Dati Personali:</strong> Il gioco funziona interamente nel browser sul tuo dispositivo. Non richiede registrazione, non salva dati su server esterni, non utilizza cookie, analytics né font o librerie CDN esterne (font Inter e fogli di stile sono ospitati localmente).</p>
+                <p><strong>3. Hosting Statico:</strong> I file statici sono serviti tramite <strong>GitHub Pages</strong> (GitHub/Microsoft), che può registrare log tecnici standard di connessione (es. indirizzo IP) secondo la propria informativa.</p>
+                <p><strong>4. Diritti e Note Legali (Artt. 15–22 GDPR):</strong> Hai diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Garante per la protezione dei dati personali</a>. L'applicazione è fornita così com'è (<em>as-is</em>) a solo scopo ludico.</p>
+            </div>
+            <button type="button" id="closePrivacyBtn" class="mt-4 w-full bg-gray-800 text-white font-bold py-2.5 rounded-xl hover:bg-gray-900 text-sm">Chiudi</button>
+        </div>
+    </div>
 </body>
 </html>
