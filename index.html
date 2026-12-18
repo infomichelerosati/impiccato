@@ -8,20 +8,30 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6;
+            background-color: #0b1120;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                linear-gradient(160deg, #0b1120 0%, #0f172a 55%, #111827 100%);
+            color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 0.5rem;
+            padding: 0.75rem;
+            margin: 0;
         }
         .container {
-            max-width: 95%;
-            width: 600px;
+            max-width: 100%;
+            width: 640px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 98vh;
+            background: rgba(15, 23, 42, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
         .main-content {
             display: flex;
@@ -33,51 +43,96 @@
         .word-display-container {
             display: flex;
             justify-content: center;
+            align-items: center;
             flex-wrap: nowrap;
-            overflow-x: auto;
+            overflow: hidden;
             white-space: nowrap;
-            padding: 0 0.5rem;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            width: 100%;
+            padding: 0.25rem;
         }
-        .word-display-container::-webkit-scrollbar {
-            display: none;
-        }
-        .letter-char {
+        .letter-tile {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
-            color: #1f2937;
-            transition: all 0.3s ease;
+            color: #64748b;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(71, 85, 105, 0.65);
+            border-bottom: 3px solid rgba(100, 116, 139, 0.7);
+            border-radius: 0.5rem;
+            box-shadow: inset 0 2px 6px rgba(2, 6, 23, 0.75);
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        .letter-tile.revealed {
+            color: #f8fafc;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.92) 100%);
+            border-color: rgba(52, 211, 153, 0.75);
+            border-bottom-color: #10b981;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            animation: tilePop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes tilePop {
+            0% { transform: scale(0.82); }
+            65% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes shakeHit {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px) rotate(-1deg); }
+            40% { transform: translateX(6px) rotate(1deg); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .shake-hit {
+            animation: shakeHit 0.36s ease-in-out;
+        }
+        .body-part {
+            transition: opacity 0.25s ease;
         }
         .keyboard-button {
-            transition: all 0.2s;
-            transform: scale(1);
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #f1f5f9;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 3px 0 rgba(2, 6, 23, 0.85);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+            user-select: none;
         }
         .keyboard-button:hover:not(:disabled) {
-            transform: scale(1.05);
-            background-color: #fcd34d;
+            transform: translateY(-2px);
+            border-color: rgba(251, 191, 36, 0.8);
+            background: linear-gradient(180deg, #475569 0%, #334155 100%);
+            color: #fde68a;
+        }
+        .keyboard-button:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: 0 1px 0 rgba(2, 6, 23, 0.85);
         }
         .keyboard-button:disabled {
             cursor: not-allowed;
-            opacity: 0.5;
+            box-shadow: none;
+            transform: translateY(1px);
         }
         .keyboard-button.correct {
-            background-color: #86efac;
-            color: #166534;
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            color: #ecfdf5;
+            border-color: #34d399;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
             opacity: 1;
         }
         .keyboard-button.incorrect {
-            background-color: #fca5a5;
-            color: #991b1b;
-            opacity: 1;
+            background: rgba(127, 29, 29, 0.35);
+            color: #fda4af;
+            border-color: rgba(244, 63, 94, 0.3);
+            opacity: 0.48;
         }
         .popup-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            inset: 0;
+            background-color: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -88,82 +143,123 @@
             display: none;
         }
         .popup-content {
-            background-color: #ffffff;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-            max-width: 90%;
-            width: 500px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 1.75rem;
+            border-radius: 1.25rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            max-width: 92%;
+            width: 480px;
             text-align: center;
+            animation: modalIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
     </style>
     <link rel="stylesheet" href="./vendor/tailwind.css">
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+<body class="min-h-screen flex items-center justify-center">
 
-    <div class="container bg-white p-6 md:p-8 rounded-2xl shadow-xl">
+    <div class="container p-5 sm:p-7 rounded-3xl">
         <div class="main-content">
-            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2">Gioco dell'Impiccato</h1>
-            <p class="text-gray-500 mb-4 text-sm md:text-base">Indovina la parola prima di esaurire i tentativi!</p>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-400 bg-clip-text text-transparent mb-1">
+                Gioco dell'Impiccato
+            </h1>
+            <p class="text-slate-400 mb-4 text-xs sm:text-sm">Indovina la parola prima di esaurire i tentativi!</p>
 
-            <!-- Scoreboard -->
-            <div class="flex justify-around w-full mb-4 text-lg md:text-xl font-semibold">
-                <span class="text-green-600">Punti: <span id="score">0</span></span>
-                <span class="text-red-600">Sconfitte: <span id="losses-count">0</span></span>
+            <!-- Scoreboard HUD -->
+            <div class="grid grid-cols-3 gap-2 w-full mb-4 text-xs sm:text-sm font-semibold">
+                <div class="flex items-center justify-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-xl py-2 px-2">
+                    <span>🏆</span>
+                    <span>Punti: <strong id="score" class="text-emerald-200">0</strong></span>
+                </div>
+                <div id="lives-pill" class="flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl py-2 px-2 transition-colors">
+                    <span>❤️</span>
+                    <span>Vite: <strong id="lives-count" class="text-amber-200">6</strong>/6</span>
+                </div>
+                <div class="flex items-center justify-center gap-1.5 bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-xl py-2 px-2">
+                    <span>💀</span>
+                    <span>Sconfitte: <strong id="losses-count" class="text-rose-200">0</strong></span>
+                </div>
             </div>
 
             <!-- Hangman Image/Drawing Container -->
-            <div id="hangman-container" class="bg-gray-200 p-2 rounded-xl mb-4 w-40 h-40 flex items-center justify-center shadow-inner">
-                <svg id="hangman-drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-auto text-gray-700">
-                    <g id="gallows" stroke="currentColor" stroke-width="4" stroke-linecap="round">
-                        <line x1="10" y1="95" x2="90" y2="95"/>
-                        <line x1="20" y1="95" x2="20" y2="10"/>
-                        <line x1="20" y1="10" x2="60" y2="10"/>
-                        <line x1="60" y1="10" x2="60" y2="20"/>
+            <div id="hangman-container" class="bg-slate-950/75 border border-slate-700/70 p-3 rounded-2xl mb-4 w-48 h-44 sm:w-52 sm:h-48 flex items-center justify-center shadow-inner">
+                <svg id="hangman-drawing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" class="w-full h-full">
+                    <defs>
+                        <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <g id="gallows" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Base & Structure -->
+                        <line x1="16" y1="118" x2="118" y2="118" stroke="#92400e" stroke-width="5"/>
+                        <line x1="34" y1="118" x2="34" y2="16" stroke="#b45309" stroke-width="5"/>
+                        <line x1="34" y1="36" x2="54" y2="16" stroke="#b45309" stroke-width="4"/>
+                        <line x1="34" y1="16" x2="90" y2="16" stroke="#d97706" stroke-width="5"/>
+                        <!-- Rope -->
+                        <line x1="90" y1="16" x2="90" y2="30" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3 2"/>
                     </g>
-                    <g id="body-parts" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" visibility="hidden">
-                        <circle id="head" cx="60" cy="30" r="10" stroke="currentColor" stroke-width="4" fill="none"/>
-                        <line id="torso" x1="60" y1="40" x2="60" y2="60"/>
-                        <line id="left-arm" x1="60" y1="45" x2="50" y2="55"/>
-                        <line id="right-arm" x1="60" y1="45" x2="70" y2="55"/>
-                        <line id="left-leg" x1="60" y1="60" x2="55" y2="75"/>
-                        <line id="right-leg" x1="60" y1="60" x2="65" y2="75"/>
+                    <g id="body-parts" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#neonGlow)" visibility="hidden">
+                        <circle id="head" class="body-part" cx="90" cy="41" r="11" fill="rgba(56, 189, 248, 0.12)"/>
+                        <line id="torso" class="body-part" x1="90" y1="52" x2="90" y2="82"/>
+                        <line id="left-arm" class="body-part" x1="90" y1="58" x2="74" y2="72"/>
+                        <line id="right-arm" class="body-part" x1="90" y1="58" x2="106" y2="72"/>
+                        <line id="left-leg" class="body-part" x1="90" y1="82" x2="77" y2="104"/>
+                        <line id="right-leg" class="body-part" x1="90" y1="82" x2="103" y2="104"/>
                     </g>
                 </svg>
             </div>
 
             <!-- Word Display Container -->
-            <div id="game-word-container" class="mb-4 w-full px-1 word-display-container">
+            <div id="game-word-container" class="mb-3 word-display-container min-h-[3.25rem]">
                 <!-- Letters will be generated by JS -->
             </div>
 
-            <!-- Message and New Game Button Container -->
-            <div id="message-container" class="h-10 mb-4 text-sm md:text-base font-semibold min-h-[2.5rem]">
-                <p id="game-message" class="text-gray-700"></p>
+            <!-- Message Container -->
+            <div id="message-container" class="mb-3 min-h-[1.5rem] flex items-center justify-center">
+                <p id="game-message" class="text-xs sm:text-sm font-medium text-slate-400"></p>
             </div>
         </div>
 
-        <div class="footer-content mt-auto">
+        <div class="footer-content mt-auto pt-1">
             <!-- Keyboard Buttons Container -->
-            <div id="keyboard-container" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-10 gap-1 mb-4 w-full">
+            <div id="keyboard-container" class="grid grid-cols-7 sm:grid-cols-9 md:grid-cols-10 gap-1.5 sm:gap-2 mb-4 w-full">
                 <!-- Buttons will be generated by JavaScript -->
             </div>
 
-            <!-- New Game Button -->
-            <button id="new-game-button" class="bg-yellow-400 text-yellow-900 font-bold py-2 px-4 rounded-full shadow-lg hover:bg-yellow-500 transform hover:scale-105 transition-transform duration-200 w-full md:w-auto">
-                Nuova Partita
-            </button>
+            <!-- New Game Button & Privacy Link -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
+                <button id="new-game-button" class="w-full sm:w-auto flex-1 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold py-2.5 px-6 rounded-xl shadow-lg shadow-amber-500/20 hover:from-amber-300 hover:to-orange-400 active:scale-[0.98] transition-all duration-150">
+                    Nuova Partita
+                </button>
+                <button type="button" id="openPrivacyBtn" class="text-xs text-slate-400 hover:text-slate-200 underline underline-offset-2 py-1 px-2 transition-colors">
+                    Privacy &amp; Note Legali
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- Popup for Word Description -->
     <div id="popup-overlay" class="popup-overlay hidden">
         <div class="popup-content">
-            <h2 id="popup-title" class="text-xl md:text-2xl font-bold mb-4"></h2>
-            <p id="popup-message" class="text-sm md:text-base text-gray-700 mb-6"></p>
-            <button id="close-popup-button" class="bg-blue-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-blue-600 transition-colors duration-200">
-                Chiudi
-            </button>
+            <div id="popup-icon" class="text-4xl mb-2">🏆</div>
+            <h2 id="popup-title" class="text-2xl font-extrabold mb-3"></h2>
+            <div id="popup-message" class="text-sm sm:text-base text-slate-300 bg-slate-950/60 border border-slate-700/60 rounded-xl p-4 mb-5 leading-relaxed"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <button id="popup-new-game-button" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold py-2.5 px-6 rounded-xl shadow-lg hover:from-amber-300 hover:to-orange-400 transition-all duration-150">
+                    Nuova Partita
+                </button>
+                <button id="close-popup-button" class="bg-slate-700/80 text-slate-200 font-semibold py-2.5 px-5 rounded-xl hover:bg-slate-600 transition-colors duration-150">
+                    Chiudi
+                </button>
+            </div>
         </div>
     </div>
 
@@ -491,28 +587,47 @@
         let score = 0;
         let losses = 0;
 
+        let gameOver = false;
+
+        const hangmanContainer = document.getElementById('hangman-container');
         const hangmanDrawingEl = document.getElementById('hangman-drawing');
         const gameWordContainer = document.getElementById('game-word-container');
         const keyboardContainer = document.getElementById('keyboard-container');
         const gameMessageEl = document.getElementById('game-message');
         const newGameButton = document.getElementById('new-game-button');
         const scoreEl = document.getElementById('score');
+        const livesCountEl = document.getElementById('lives-count');
+        const livesPillEl = document.getElementById('lives-pill');
         const lossesCountEl = document.getElementById('losses-count');
         const popupOverlay = document.getElementById('popup-overlay');
+        const popupIcon = document.getElementById('popup-icon');
         const popupTitle = document.getElementById('popup-title');
         const popupMessage = document.getElementById('popup-message');
         const closePopupButton = document.getElementById('close-popup-button');
+        const popupNewGameButton = document.getElementById('popup-new-game-button');
 
         function normalizeString(str) {
             return str.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function updateLivesUI() {
+            const remaining = Math.max(0, maxIncorrectGuesses - incorrectGuesses);
+            livesCountEl.textContent = remaining;
+            if (remaining <= 2) {
+                livesPillEl.className = 'flex items-center justify-center gap-1.5 bg-rose-500/20 border border-rose-500/50 text-rose-300 rounded-xl py-2 px-2 transition-colors';
+            } else {
+                livesPillEl.className = 'flex items-center justify-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-300 rounded-xl py-2 px-2 transition-colors';
+            }
         }
 
         function initGame() {
             secretWord = words[Math.floor(Math.random() * words.length)];
             guessedLetters.clear();
             incorrectGuesses = 0;
-            gameMessageEl.textContent = '';
-            gameMessageEl.className = 'text-gray-700';
+            gameOver = false;
+            gameMessageEl.textContent = 'Scegli una lettera o usa la tastiera';
+            gameMessageEl.className = 'text-xs sm:text-sm font-medium text-slate-400';
+            updateLivesUI();
 
             bodyParts.forEach(part => {
                 document.getElementById(part).style.visibility = 'hidden';
@@ -522,66 +637,69 @@
             for (let i = 65; i <= 90; i++) {
                 const letter = String.fromCharCode(i);
                 const button = document.createElement('button');
+                button.type = 'button';
                 button.textContent = letter;
                 button.classList.add(
                     'keyboard-button',
-                    'bg-gray-200',
-                    'text-gray-800',
-                    'font-semibold',
-                    'rounded-lg',
-                    'p-1',
-                    'h-8',
-                    'w-8',
+                    'font-bold',
+                    'rounded-xl',
+                    'h-9',
+                    'sm:h-10',
+                    'w-full',
                     'flex',
                     'items-center',
                     'justify-center',
-                    'shadow-md',
-                    'hover:shadow-lg',
-                    'md:p-2',
-                    'md:h-10',
-                    'md:w-10'
+                    'text-sm',
+                    'sm:text-base'
                 );
                 button.addEventListener('click', () => handleGuess(letter));
                 keyboardContainer.appendChild(button);
             }
-            
+
             updateDisplay();
             popupOverlay.classList.add('hidden');
         }
 
         function updateDisplay() {
             gameWordContainer.innerHTML = '';
-            
-            const baseFontSize = 4;
-            const baseLetterSpacing = 0.4;
-            
+
             const wordLength = secretWord.length;
-            const containerWidth = gameWordContainer.getBoundingClientRect().width;
-            
-            const initialWidth = wordLength * (baseFontSize * 16) + (wordLength - 1) * (baseLetterSpacing * 16);
+            const containerWidth = Math.max(240, gameWordContainer.getBoundingClientRect().width - 8);
+            const gap = wordLength > 14 ? 3 : 6;
+            const maxTileSize = 44;
+            const minTileSize = 18;
+            const availablePerTile = Math.floor((containerWidth - gap * (wordLength - 1)) / wordLength);
+            const tileWidth = Math.max(minTileSize, Math.min(maxTileSize, availablePerTile));
+            const tileHeight = Math.round(tileWidth * 1.18);
+            const fontSizePx = Math.max(12, Math.round(tileWidth * 0.56));
 
-            let scaleFactor = 1;
-            if (initialWidth > containerWidth) {
-                scaleFactor = containerWidth / initialWidth;
-            }
-
-            const finalFontSize = baseFontSize * scaleFactor;
-            const finalLetterSpacing = baseLetterSpacing * scaleFactor;
+            gameWordContainer.style.gap = `${gap}px`;
 
             for (const letter of secretWord) {
                 const normalizedLetter = normalizeString(letter);
                 const isGuessed = guessedLetters.has(normalizedLetter);
-                
-                const letterSpan = document.createElement('span');
-                letterSpan.textContent = isGuessed ? letter.toUpperCase() : '_';
-                letterSpan.style.fontSize = `${finalFontSize}rem`;
-                letterSpan.style.letterSpacing = `${finalLetterSpacing}rem`;
-                letterSpan.classList.add('letter-char');
-                gameWordContainer.appendChild(letterSpan);
+
+                const tile = document.createElement('span');
+                tile.textContent = isGuessed ? letter.toUpperCase() : '';
+                tile.style.width = `${tileWidth}px`;
+                tile.style.height = `${tileHeight}px`;
+                tile.style.fontSize = `${fontSizePx}px`;
+                tile.classList.add('letter-tile');
+                if (isGuessed) {
+                    tile.classList.add('revealed');
+                }
+                gameWordContainer.appendChild(tile);
             }
         }
 
+        function getWordDefinition(word) {
+            return wordDescriptions[word.toUpperCase()]
+                || wordDescriptions[normalizeString(word)]
+                || "Nessuna descrizione disponibile.";
+        }
+
         function handleGuess(letter) {
+            if (gameOver) return;
             const normalizedLetter = normalizeString(letter);
             if (guessedLetters.has(normalizedLetter)) {
                 return;
@@ -590,22 +708,22 @@
             guessedLetters.add(normalizedLetter);
 
             const button = Array.from(keyboardContainer.children).find(btn => btn.textContent === letter);
-            if(button) {
+            if (button) {
                 button.disabled = true;
             }
 
             const normalizedSecretWord = normalizeString(secretWord);
             const letterInWord = normalizedSecretWord.includes(normalizedLetter);
-            
+
             if (letterInWord) {
-                if(button) {
+                if (button) {
                     button.classList.add('correct');
                 }
                 updateDisplay();
 
                 let won = true;
-                for(const char of normalizedSecretWord){
-                    if(!guessedLetters.has(char)){
+                for (const char of normalizedSecretWord) {
+                    if (!guessedLetters.has(char)) {
                         won = false;
                         break;
                     }
@@ -624,41 +742,72 @@
                     }
                     score += roundScore;
                     scoreEl.textContent = score;
+                    gameMessageEl.textContent = `Perfetto! +${roundScore} punti`;
+                    gameMessageEl.className = 'text-xs sm:text-sm font-semibold text-emerald-400';
 
-                    showPopup("Hai vinto!", `La parola era "${secretWord.toUpperCase()}".<br><br>Significato: ${wordDescriptions[normalizeString(secretWord)] || "Nessuna descrizione disponibile."}`);
+                    showPopup(
+                        "Hai vinto!",
+                        `Parola: <strong class="text-emerald-300 font-bold tracking-wide">${secretWord.toUpperCase()}</strong><br><br><span class="text-slate-400 text-xs uppercase tracking-wider block mb-1">Significato</span>${getWordDefinition(secretWord)}`,
+                        true
+                    );
                     endGame();
+                } else {
+                    gameMessageEl.textContent = 'Ottimo! Lettera trovata.';
+                    gameMessageEl.className = 'text-xs sm:text-sm font-semibold text-emerald-400';
                 }
             } else {
                 if (incorrectGuesses < maxIncorrectGuesses) {
                     document.getElementById(bodyParts[incorrectGuesses]).style.visibility = 'visible';
                 }
                 incorrectGuesses++;
-                if(button) {
+                updateLivesUI();
+
+                hangmanContainer.classList.remove('shake-hit');
+                void hangmanContainer.offsetWidth;
+                hangmanContainer.classList.add('shake-hit');
+
+                if (button) {
                     button.classList.add('incorrect');
                 }
 
+                const remaining = maxIncorrectGuesses - incorrectGuesses;
                 if (incorrectGuesses >= maxIncorrectGuesses) {
                     losses++;
                     lossesCountEl.textContent = losses;
-                    showPopup("Hai perso!", `La parola era "${secretWord.toUpperCase()}".<br><br>Significato: ${wordDescriptions[normalizeString(secretWord)] || "Nessuna descrizione disponibile."}`);
+                    gameMessageEl.textContent = `Peccato! La parola era ${secretWord.toUpperCase()}.`;
+                    gameMessageEl.className = 'text-xs sm:text-sm font-semibold text-rose-400';
+                    showPopup(
+                        "Hai perso!",
+                        `La parola era <strong class="text-rose-300 font-bold tracking-wide">${secretWord.toUpperCase()}</strong><br><br><span class="text-slate-400 text-xs uppercase tracking-wider block mb-1">Significato</span>${getWordDefinition(secretWord)}`,
+                        false
+                    );
                     endGame();
+                } else {
+                    gameMessageEl.textContent = `Sbagliato! Ti ${remaining === 1 ? 'resta' : 'restano'} ${remaining} ${remaining === 1 ? 'tentativo' : 'tentativi'}.`;
+                    gameMessageEl.className = 'text-xs sm:text-sm font-semibold text-rose-400';
                 }
             }
         }
 
         function endGame() {
+            gameOver = true;
             Array.from(keyboardContainer.children).forEach(button => {
                 button.disabled = true;
             });
         }
-        
-        function showPopup(title, message) {
+
+        function showPopup(title, message, isWin) {
+            popupIcon.textContent = isWin ? '🏆' : '💀';
             popupTitle.textContent = title;
+            popupTitle.className = isWin
+                ? 'text-2xl font-extrabold mb-3 text-emerald-400'
+                : 'text-2xl font-extrabold mb-3 text-rose-400';
             popupMessage.innerHTML = message;
             popupOverlay.classList.remove('hidden');
         }
 
         newGameButton.addEventListener('click', initGame);
+        popupNewGameButton.addEventListener('click', initGame);
         window.addEventListener('resize', updateDisplay);
         closePopupButton.addEventListener('click', () => {
             popupOverlay.classList.add('hidden');
@@ -678,27 +827,40 @@
             document.getElementById('closePrivacyBtn').addEventListener('click', closePrivacy);
             document.getElementById('closePrivacyIconBtn').addEventListener('click', closePrivacy);
             privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closePrivacy(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) closePrivacy(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) {
+                    closePrivacy();
+                    return;
+                }
+                if (!privacyModal.classList.contains('hidden')) return;
+                if (!popupOverlay.classList.contains('hidden')) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        initGame();
+                    }
+                    return;
+                }
+                if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[a-zA-Z]$/.test(e.key)) {
+                    handleGuess(e.key.toUpperCase());
+                }
+            });
             initGame();
         };
 
     </script>
-    <div class="fixed bottom-2 left-0 right-0 text-center pointer-events-none z-30">
-        <button type="button" id="openPrivacyBtn" class="pointer-events-auto text-xs text-gray-500 underline hover:text-gray-800 bg-white/80 px-2.5 py-1 rounded-full shadow-sm">Privacy &amp; Note Legali</button>
-    </div>
-    <div id="privacyModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
-        <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
-            <div class="flex justify-between items-center border-b pb-2 mb-3">
-                <h2 id="privacyModalTitle" class="text-base font-bold">Privacy &amp; Note Legali</h2>
-                <button type="button" id="closePrivacyIconBtn" class="text-gray-400 hover:text-gray-700 text-xl px-1" aria-label="Chiudi">✕</button>
+    <div id="privacyModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+        <div class="bg-slate-900 border border-slate-700/80 text-slate-200 rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col p-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5 mb-3">
+                <h2 id="privacyModalTitle" class="text-base font-bold text-slate-100">Privacy &amp; Note Legali</h2>
+                <button type="button" id="closePrivacyIconBtn" class="text-slate-400 hover:text-slate-200 text-xl px-1" aria-label="Chiudi">✕</button>
             </div>
-            <div class="text-xs text-gray-600 space-y-2.5 overflow-y-auto pr-1 leading-relaxed">
-                <p><strong>1. Titolare del Trattamento (Art. 13 GDPR):</strong> <em>Il Gioco dell'Impiccato</em> è un gioco web <strong>100% gratuito, senza pubblicità e senza fini di lucro</strong>, realizzato da <strong>Michele Rosati</strong>. Contatto: <a id="privacyEmailLink" href="#" class="text-blue-600 underline font-medium">caricamento...</a>.</p>
+            <div class="text-xs text-slate-300 space-y-2.5 overflow-y-auto pr-1 leading-relaxed">
+                <p><strong>1. Titolare del Trattamento (Art. 13 GDPR):</strong> <em>Il Gioco dell'Impiccato</em> è un gioco web <strong>100% gratuito, senza pubblicità e senza fini di lucro</strong>, realizzato da <strong>Michele Rosati</strong>. Contatto: <a id="privacyEmailLink" href="#" class="text-amber-400 underline font-medium">caricamento...</a>.</p>
                 <p><strong>2. Nessuna Raccolta di Dati Personali:</strong> Il gioco funziona interamente nel browser sul tuo dispositivo. Non richiede registrazione, non salva dati su server esterni, non utilizza cookie, analytics né font o librerie CDN esterne (font Inter e fogli di stile sono ospitati localmente).</p>
                 <p><strong>3. Hosting Statico:</strong> I file statici sono serviti tramite <strong>GitHub Pages</strong> (GitHub/Microsoft), che può registrare log tecnici standard di connessione (es. indirizzo IP) secondo la propria informativa.</p>
-                <p><strong>4. Diritti e Note Legali (Artt. 15–22 GDPR):</strong> Hai diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline">Garante per la protezione dei dati personali</a>. L'applicazione è fornita così com'è (<em>as-is</em>) a solo scopo ludico.</p>
+                <p><strong>4. Diritti e Note Legali (Artt. 15–22 GDPR):</strong> Hai diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">Garante per la protezione dei dati personali</a>. L'applicazione è fornita così com'è (<em>as-is</em>) a solo scopo ludico.</p>
             </div>
-            <button type="button" id="closePrivacyBtn" class="mt-4 w-full bg-gray-800 text-white font-bold py-2.5 rounded-xl hover:bg-gray-900 text-sm">Chiudi</button>
+            <button type="button" id="closePrivacyBtn" class="mt-4 w-full bg-slate-800 border border-slate-700 text-slate-100 font-bold py-2.5 rounded-xl hover:bg-slate-700 text-sm transition-colors">Chiudi</button>
         </div>
     </div>
 </body>
