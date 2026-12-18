@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gioco dell'Impiccato</title>
-    <link rel="stylesheet" href="./vendor/tailwind.css">
     <link rel="stylesheet" href="./fonts/inter.css">
     <style>
         body {
@@ -85,6 +84,9 @@
             z-index: 50;
             padding: 1rem;
         }
+        .popup-overlay.hidden {
+            display: none;
+        }
         .popup-content {
             background-color: #ffffff;
             padding: 2rem;
@@ -95,6 +97,7 @@
             text-align: center;
         }
     </style>
+    <link rel="stylesheet" href="./vendor/tailwind.css">
 </head>
 <body class="bg-gray-100 flex items-center justify-center min-h-screen">
 
