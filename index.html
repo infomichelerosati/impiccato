@@ -266,7 +266,8 @@
     <script>
         // Game state and variables
         const words = [
-            "abbreviazione", "abdicazione", "abnegazione", "abominio", "abrogazione", "assuefazione", "allucinazione", "anticostituzionalità", "antropomorfismo", "biodiversità", "biotecnologia", "caratterizzazione", "circostanze", "coabitazione", "collaborazione", "comunicazione", "concomitanza", "conoscenza", "contrapposizione", "conseguenze", "controindicazione", "convenzionale", "cosmopolita", "democrazia", "destinazione", "determinazione", "discriminazione", "disorientamento", "distribuzione", "elettroencefalografia", "estemporaneo", "eterogeneità", "evoluzione", "familiarizzazione", "fenomenologia", "fermentazione", "finalizzazione", "filantropia", "flessibilità", "giurisprudenza", "giustapposizione", "identificazione", "illuminazione", "immobiliare", "immigrazione", "incompatibile", "inconscio", "inconsapevolmente", "incredibile", "indipendenza", "industrializzazione", "infrastruttura", "insegnamento", "interpretazione", "interconnessione", "interdisciplinare", "introspezione", "irrazionalità", "irreversibile", "legalizzazione", "liberazione", "manifestazione", "matematico", "mediazione", "metamorfosi", "microbiologia", "modificazione", "multiculturalismo", "neuroscienza", "obiettività", "onnicomprensivo", "onomatopeico", "organizzativo", "paracadutismo", "paragonabile", "perennemente", "pessimistico", "pianificazione", "plausibilità", "popolarizzazione", "possibilità", "premeditazione", "preoccupazione", "preliminarmente", "progettazione", "prospettiva", "psicoanalisi", "rappresentazione", "reciprocità", "redistribuzione", "responsabilità", "rinascimento", "rivoluzione", "sintetizzazione", "sovrastimare", "sostenibilità", "stratificazione", "telecomunicazioni", "termodinamica", "tolleranza", "trasformazione", "universalismo", "valutazione", "verosimiglianza", "volontariato", "vulnerabilità", "zeppolamento", "zoccolatura", "zoomorfismo", "autenticazione", "burocrazia", "catastrofico", "circumnavigazione", "condizionatore", "conglomerato", "contemporaneamente", "contraffazione", "corresponsione", "decentralizzazione", "decolonizzazione", "decontestualizzazione", "declassificazione", "demistificazione", "derattizzazione", "desensibilizzazione", "destrutturazione", "disumanizzazione", "diversificazione", "economicità", "emancipazione", "estetizzazione", "estrapolazione", "generalizzazione", "geolocalizzazione", "globalizzazione", "industrializzazione", "infantilizzazione", "informatizzazione", "interconnettività", "interscambiabilità", "intramuros", "irrecuperabile", "irrimediabile", "macroeconomia", "misoginia", "monopolizzazione", "neologismo", "neutralizzazione", "nonchalance", "omologazione", "pantomima", "personalizzazione", "pluriennale", "prestigioso", "privatizzazione", "problematico", "psicologico", "quantificazione", "razionalizzazione", "reciprocità", "riabilitazione", "riorganizzazione", "riqualificazione", "semplicistico", "socializzazione", "sovraccarico", "spazializzazione", "specializzazione", "strutturazione", "subalterno", "subconscio", "superficialità", "tecnologia", "telepatia", "terremoto", "transizione", "transoceanico", "trasparenza", "trasversalità", "unilateralmente", "valorizzazione", "visionario", "vituperio", "zonizzazione", "zoologia", "abbattimento", "accessibilità", "accettabilità", "acquisizione", "adattabilità", "addestramento", "amministratore", "anticipazione", "apprendimento", "articolazione", "assicurazione", "autorevolezza", "autovalutazione", "autorizzazione", "beneficenza", "chiarificazione", "cimitero", "civilizzazione", "classificazione", "codificazione", "collaborativo", "confortevole", "considerazione", "consultazione", "contestualizzazione", "controversia", "cooperazione", "corrispondenza", "cosmografia", "costruzione", "declinazione", "decomposizione", "decorazione", "demolizione", "denominazione", "depressione", "descrizione", "designazione", "dettagliato", "digitalizzazione", "direzione", "discontinuità", "distinzione", "diversificato", "docente", "documentazione", "educazione", "efficienza", "elaborazione", "eliminazione", "emergenza", "emissione", "emozione", "espressione", "estensione", "facilitazione", "fascismo", "formazione", "fondamentale", "gestione", "globalizzazione", "identità", "illustrazione", "immaginazione", "impegno", "implementazione", "inclusione", "indagine", "informazione", "innovazione", "installazione", "istruzione", "leadership", "legittimazione", "localizzazione", "manutenzione", "materialistico", "meccanismo", "memorizzazione", "motivazione", "necessità", "negatività", "normalizzazione", "notificazione", "obbligatorio", "operazione", "organizzazione", "partecipazione", "pianificazione", "possibilità", "potenziale", "precisazione", "prevenzione", "procedura", "professionalità", "programmazione", "promozione", "protezione", "psicologico", "qualificazione", "quantitativo", "realtà", "registrazione", "regolamentazione", "relazione", "rendimento", "rilevazione", "riconoscimento", "risoluzione", "rispetto", "riuso", "sacrificio", "salvaguardia", "sicurezza", "significato", "soluzione", "specializzazione", "struttura", "sviluppo", "sistematico", "tecnologico", "telecamera", "televisore", "testimonianza", "trasporto", "trattamento", "utilizzazione", "validazione", "valutativo", "variabilità", "visualizzazione", "vulnerabile"
+            "abbreviazione", "abdicazione", "abnegazione", "abominio", "abrogazione", "assuefazione", "allucinazione", "anticostituzionalità", "antropomorfismo", "biodiversità", "biotecnologia", "caratterizzazione", "circostanze", "coabitazione", "collaborazione", "comunicazione", "concomitanza", "conoscenza", "contrapposizione", "conseguenze", "controindicazione", "convenzionale", "cosmopolita", "democrazia", "destinazione", "determinazione", "discriminazione", "disorientamento", "distribuzione", "elettroencefalografia", "estemporaneo", "eterogeneità", "evoluzione", "familiarizzazione", "fenomenologia", "fermentazione", "finalizzazione", "filantropia", "flessibilità", "giurisprudenza", "giustapposizione", "identificazione", "illuminazione", "immobiliare", "immigrazione", "incompatibile", "inconscio", "inconsapevolmente", "incredibile", "indipendenza", "industrializzazione", "infrastruttura", "insegnamento", "interpretazione", "interconnessione", "interdisciplinare", "introspezione", "irrazionalità", "irreversibile", "legalizzazione", "liberazione", "manifestazione", "matematico", "mediazione", "metamorfosi", "microbiologia", "modificazione", "multiculturalismo", "neuroscienza", "obiettività", "onnicomprensivo", "onomatopeico", "organizzativo", "paracadutismo", "paragonabile", "perennemente", "pessimistico", "pianificazione", "plausibilità", "popolarizzazione", "possibilità", "premeditazione", "preoccupazione", "preliminarmente", "progettazione", "prospettiva", "psicoanalisi", "rappresentazione", "reciprocità", "redistribuzione", "responsabilità", "rinascimento", "rivoluzione", "sintetizzazione", "sovrastimare", "sostenibilità", "stratificazione", "telecomunicazioni", "termodinamica", "tolleranza", "trasformazione", "universalismo", "valutazione", "verosimiglianza", "volontariato", "vulnerabilità", "zeppolamento", "zoccolatura", "zoomorfismo", "autenticazione", "burocrazia", "catastrofico", "circumnavigazione", "condizionatore", "conglomerato", "contemporaneamente", "contraffazione", "corresponsione", "decentralizzazione", "decolonizzazione", "decontestualizzazione", "declassificazione", "demistificazione", "derattizzazione", "desensibilizzazione", "destrutturazione", "disumanizzazione", "diversificazione", "economicità", "emancipazione", "estetizzazione", "estrapolazione", "generalizzazione", "geolocalizzazione", "globalizzazione", "infantilizzazione", "informatizzazione", "interconnettività", "interscambiabilità", "intramuros", "irrecuperabile", "irrimediabile", "macroeconomia", "misoginia", "monopolizzazione", "neologismo", "neutralizzazione", "nonchalance", "omologazione", "pantomima", "personalizzazione", "pluriennale", "prestigioso", "privatizzazione", "problematico", "psicologico", "quantificazione", "razionalizzazione", "riabilitazione", "riorganizzazione", "riqualificazione", "semplicistico", "socializzazione", "sovraccarico", "spazializzazione", "specializzazione", "strutturazione", "subalterno", "subconscio", "superficialità", "tecnologia", "telepatia", "terremoto", "transizione", "transoceanico", "trasparenza", "trasversalità", "unilateralmente", "valorizzazione", "visionario", "vituperio", "zonizzazione", "zoologia", "abbattimento", "accessibilità", "accettabilità", "acquisizione", "adattabilità", "addestramento", "amministratore", "anticipazione", "apprendimento", "articolazione", "assicurazione", "autorevolezza", "autovalutazione", "autorizzazione", "beneficenza", "chiarificazione", "cimitero", "civilizzazione", "classificazione", "codificazione", "collaborativo", "confortevole", "considerazione", "consultazione", "contestualizzazione", "controversia", "cooperazione", "corrispondenza", "cosmografia", "costruzione", "declinazione", "decomposizione", "decorazione", "demolizione", "denominazione", "depressione", "descrizione", "designazione", "dettagliato", "digitalizzazione", "direzione", "discontinuità", "distinzione", "diversificato", "docente", "documentazione", "educazione", "efficienza", "elaborazione", "eliminazione", "emergenza", "emissione", "emozione", "espressione", "estensione", "facilitazione", "fascismo", "formazione", "fondamentale", "gestione", "identità", "illustrazione", "immaginazione", "impegno", "implementazione", "inclusione", "indagine", "informazione", "innovazione", "installazione", "istruzione", "leadership", "legittimazione", "localizzazione", "manutenzione", "materialistico", "meccanismo", "memorizzazione", "motivazione", "necessità", "negatività", "normalizzazione", "notificazione", "obbligatorio", "operazione", "organizzazione", "partecipazione", "potenziale", "precisazione", "prevenzione", "procedura", "professionalità", "programmazione", "promozione", "protezione", "qualificazione", "quantitativo", "realtà", "registrazione", "regolamentazione", "relazione", "rendimento", "rilevazione", "riconoscimento", "risoluzione", "rispetto", "riuso", "sacrificio", "salvaguardia", "sicurezza", "significato", "soluzione", "struttura", "sviluppo", "sistematico", "tecnologico", "telecamera", "televisore", "testimonianza", "trasporto", "trattamento", "utilizzazione", "validazione", "valutativo", "variabilità", "visualizzazione", "vulnerabile",
+            "arcipelago", "astronomia", "aurora", "avventura", "bussola", "calamita", "campanile", "cappella", "carovana", "cascata", "cattedrale", "centauro", "ceramica", "chimica", "chitarra", "ciclone", "clessidra", "colosseo", "cometa", "conchiglia", "corallo", "costellazione", "cristallo", "delfino", "deserto", "diamante", "dinosauro", "eclissi", "elefante", "enigma", "equatore", "esploratore", "farfalla", "faro", "fenice", "flauto", "foresta", "fossile", "fulmine", "galassia", "gazzella", "ghiacciaio", "giraffa", "girasole", "gondola", "grattacielo", "labirinto", "laguna", "lanterna", "lavanda", "leopardo", "libellula", "mandolino", "mappamondo", "medusa", "meridiana", "meteorite", "microscopio", "mosaico", "nebulosa", "oceano", "olimpiade", "orchestra", "orizzonte", "origami", "palcoscenico", "pantera", "papavero", "papiro", "paradiso", "pavone", "pendolo", "pergamena", "pianeta", "piramide", "planisfero", "polipo", "scacchiera", "scorpione", "smeraldo", "sinfonia", "telescopio", "tempesta", "tesoro", "tramonto", "uragano", "veliero", "violino", "vulcano", "zaffiro"
         ];
         
         const wordDescriptions = {
@@ -574,7 +575,103 @@
             "VALUTATIVO": "Che riguarda la valutazione.",
             "VARIABILITÀ": "La qualità di essere variabile.",
             "VISUALIZZAZIONE": "L'atto di visualizzare.",
-            "VULNERABILE": "Che può essere facilmente danneggiato."
+            "VULNERABILE": "Che può essere facilmente danneggiato.",
+            "POTENZIALE": "Capacità o possibilità latente di svilupparsi o realizzarsi.",
+            "PRECISAZIONE": "Chiarimento puntuale volto a rendere più esatto un concetto o un dato.",
+            "PREVENZIONE": "Insieme di misure adottate per evitare il verificarsi di un danno o di un pericolo.",
+            "PROCEDURA": "Sequenza ordinata di operazioni necessarie per raggiungere un risultato.",
+            "SOLUZIONE": "Risposta a un problema o modo efficace di superare una difficoltà.",
+            "STRUTTURA": "Organizzazione e disposizione degli elementi che compongono un insieme.",
+            "ARCIPELAGO": "Gruppo di isole vicine tra loro nello stesso tratto di mare.",
+            "ASTRONOMIA": "Scienza che studia i corpi celesti e l'universo.",
+            "AURORA": "Luce rosata che precede il sorgere del sole o fenomeno luminoso polare.",
+            "AVVENTURA": "Esperienza insolita, emozionante o rischiosa.",
+            "BUSSOLA": "Strumento con ago magnetico per individuare i punti cardinali.",
+            "CALAMITA": "Corpo capace di attirare il ferro e altri metalli magnetici.",
+            "CAMPANILE": "Torre di una chiesa in cui sono collocate le campane.",
+            "CAPPELLA": "Piccolo edificio di culto o altare laterale in una chiesa.",
+            "CAROVANA": "Gruppo di viaggiatori o mercanti che attraversano insieme zone desertiche.",
+            "CASCATA": "Salto d'acqua naturale lungo il corso di un fiume o torrente.",
+            "CATTEDRALE": "Chiesa principale di una diocesi.",
+            "CENTAURO": "Creatura mitologica metà uomo e metà cavallo.",
+            "CERAMICA": "Materiale ottenuto cuocendo argilla modellata, usato per vasi e stoviglie.",
+            "CHIMICA": "Scienza che studia la composizione, la struttura e le trasformazioni della materia.",
+            "CHITARRA": "Strumento musicale a corde pizzicate dotato di cassa armonica.",
+            "CICLONE": "Vortice atmosferico caratterizzato da bassa pressione e forti venti.",
+            "CLESSIDRA": "Antico strumento per misurare il tempo tramite lo scorrere della sabbia.",
+            "COLOSSEO": "Celebre anfiteatro romano situato nel cuore di Roma.",
+            "COMETA": "Corpo celeste formato da ghiaccio e polveri che mostra una scia luminosa vicino al Sole.",
+            "CONCHIGLIA": "Rivestimento calcareo esterno di molti molluschi marini.",
+            "CORALLO": "Struttura calcarea formata da colonie di piccoli organismi marini.",
+            "COSTELLAZIONE": "Gruppo di stelle che formano una figura riconoscibile nel cielo.",
+            "CRISTALLO": "Solido naturale dalla forma geometrica regolare e trasparente.",
+            "DELFINO": "Mammifero marino molto intelligente noto per i suoi salti fuor d'acqua.",
+            "DESERTO": "Regione arida con scarsissime precipitazioni e poca vegetazione.",
+            "DIAMANTE": "Pietra preziosa trasparente, il minerale naturale più duro.",
+            "DINOSAURO": "Rettile preistorico vissuto milioni di anni fa.",
+            "ECLISSI": "Oscuramento temporaneo di un astro causato dall'ombra di un altro corpo celeste.",
+            "ELEFANTE": "Grande mammifero terrestre dotato di proboscide e zanne.",
+            "ENIGMA": "Indovinello o problema difficile da interpretare e risolvere.",
+            "EQUATORE": "Circonferenza immaginaria che divide la Terra in emisfero nord e sud.",
+            "ESPLORATORE": "Chi viaggia in terre sconosciute o remote per scoprirle e studiarle.",
+            "FARFALLA": "Insetto dotato di due paia di ali spesso vivacemente colorate.",
+            "FARO": "Torre costiera munita di potente luce per guidare le navi di notte.",
+            "FENICE": "Uccello mitologico che rinasce dalle proprie ceneri.",
+            "FLAUTO": "Strumento musicale a fiato dal suono dolce e limpido.",
+            "FORESTA": "Vasta distesa di territorio ricoperta fittamente di alberi.",
+            "FOSSILE": "Resto o impronta di un organismo antico conservato nella roccia.",
+            "FULMINE": "Violenta scarica elettrica atmosferica accompagnata da luce intensa.",
+            "GALASSIA": "Enorme sistema di miliardi di stelle, gas e polveri legati dalla gravità.",
+            "GAZZELLA": "Antilope snella e velocissima tipica delle savane e dei deserti.",
+            "GHIACCIAIO": "Grande massa di ghiaccio perenne che scivola lentamente lungo le valli.",
+            "GIRAFFA": "Il mammifero terrestre più alto, riconoscibile per il lunghissimo collo.",
+            "GIRASOLE": "Pianta dal grande fiore giallo che segue il movimento del Sole.",
+            "GONDOLA": "Tipica imbarcazione veneziana nera e affusolata mossa da un remo.",
+            "GRATTACIELO": "Edificio altissimo a molti piani caratteristico delle grandi metropoli.",
+            "LABIRINTO": "Intricato percorso di corridoi o siepi da cui è difficile trovare l'uscita.",
+            "LAGUNA": "Specchio d'acqua costiero separato dal mare da strisce di sabbia o isole.",
+            "LANTERNA": "Lampada portatile con fiamma o luce protetta da vetro.",
+            "LAVANDA": "Pianta aromatica dai fiori viola dal profumo intenso.",
+            "LEOPARDO": "Felino agile dal mantello maculato capace di arrampicarsi sugli alberi.",
+            "LIBELLULA": "Insetto dal corpo sottile e quattro ali trasparenti che vive vicino all'acqua.",
+            "MANDOLINO": "Piccolo strumento musicale italiano a corde pizzicate con cassa a goccia.",
+            "MAPPAMONDO": "Rappresentazione sferica della superficie terrestre.",
+            "MEDUSA": "Organismo marino gelatinoso dotato di tentacoli urticanti.",
+            "MERIDIANA": "Orologio solare che indica l'ora tramite l'ombra di uno stilo.",
+            "METEORITE": "Frammento di roccia o metallo spaziale caduto sulla superficie terrestre.",
+            "MICROSCOPIO": "Strumento ottico per osservare oggetti minuscoli invisibili a occhio nudo.",
+            "MOSAICO": "Opera decorativa composta da tante piccole tessere colorate.",
+            "NEBULOSA": "Grande nube interstellare di gas e polveri dove nascono nuove stelle.",
+            "OCEANO": "Vasta distesa d'acqua salata che separa i continenti.",
+            "OLIMPIADE": "Grande manifestazione sportiva internazionale che si tiene ogni quattro anni.",
+            "ORCHESTRA": "Complesso di musicisti che suonano insieme strumenti diversi.",
+            "ORIZZONTE": "Linea apparente in cui cielo e terra o mare sembrano toccarsi.",
+            "ORIGAMI": "Arte giapponese di piegare la carta per creare figure.",
+            "PALCOSCENICO": "Piattaforma rialzata in teatro dove si esibiscono gli attori.",
+            "PANTERA": "Grande felino dal manto scuro o nero, simbolo di agilità e forza.",
+            "PAPAVERO": "Pianta erbacea dai vivaci petali rossi molto diffusa nei campi.",
+            "PAPIRO": "Pianta acquatica usata nell'antico Egitto per fabbricare fogli da scrittura.",
+            "PARADISO": "Luogo di beatitudine perfetta o giardino meraviglioso.",
+            "PAVONE": "Uccello celebre per la spettacolare coda a ventaglio iridescente.",
+            "PENDOLO": "Corpo sospeso che oscilla regolarmente sotto l'effetto della gravità.",
+            "PERGAMENA": "Foglio ottenuto da pelle animale trattata, usato anticamente per scrivere.",
+            "PIANETA": "Corpo celeste che orbita attorno a una stella senza emettere luce propria.",
+            "PIRAMIDE": "Imponente monumento antico a base quadrata e facce triangolari.",
+            "PLANISFERO": "Carta geografica che rappresenta l'intera superficie terrestre su un piano.",
+            "POLIPO": "Mollusco marino dotato di otto tentacoli con ventose.",
+            "SCACCHIERA": "Tavola divisa in sessantaquattro caselle bianche e nere per giocare a scacchi.",
+            "SCORPIONE": "Aracnide dotato di chele e coda ricurva con pungiglione.",
+            "SMERALDO": "Gemma preziosa di colore verde intenso.",
+            "SINFONIA": "Grande composizione musicale scritta per orchestra.",
+            "TELESCOPIO": "Strumento ottico per osservare corpi celesti molto lontani.",
+            "TEMPESTA": "Perturbazione atmosferica violenta con forti venti, pioggia e fulmini.",
+            "TESORO": "Insieme di ricchezze o oggetti preziosi nascosti o custoditi.",
+            "TRAMONTO": "Momento della sera in cui il Sole scende oltre l'orizzonte.",
+            "URAGANO": "Ciclone tropicale di enorme potenza con venti distruttivi.",
+            "VELIERO": "Antica nave sospinta dalla forza del vento sulle vele.",
+            "VIOLINO": "Strumento musicale a quattro corde suonato con l'archetto.",
+            "VULCANO": "Rilievo naturale da cui fuoriescono magma, gas e ceneri.",
+            "ZAFFIRO": "Pietra preziosa dura e brillante, tipicamente di colore blu intenso."
         };
         
         const bodyParts = ['head', 'torso', 'left-arm', 'right-arm', 'left-leg', 'right-leg'];
@@ -586,6 +683,7 @@
 
         let score = 0;
         let losses = 0;
+        let usedWords = new Set();
 
         let gameOver = false;
 
@@ -621,7 +719,13 @@
         }
 
         function initGame() {
-            secretWord = words[Math.floor(Math.random() * words.length)];
+            let availableWords = words.filter(w => !usedWords.has(w));
+            if (availableWords.length === 0) {
+                usedWords.clear();
+                availableWords = words;
+            }
+            secretWord = availableWords[Math.floor(Math.random() * availableWords.length)];
+            usedWords.add(secretWord);
             guessedLetters.clear();
             incorrectGuesses = 0;
             gameOver = false;
